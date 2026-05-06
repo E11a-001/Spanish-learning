@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { StudyResult } from "../../src/lib/types";
 
 const translate = vi.fn();
 const save = vi.fn();
@@ -38,10 +39,10 @@ describe("createMessageHandler", () => {
       updateStatus
     });
 
-    const result = await handler({
+    const result = (await handler({
       type: "translate-selection",
       payload: { sourceText: "I need to practice every day." }
-    });
+    })) as StudyResult;
 
     expect(result.spanishTranslation).toContain("Necesito");
   });
